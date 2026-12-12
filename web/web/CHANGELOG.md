@@ -1,5 +1,84 @@
 # Changelog
 
+## [17.0.0](https://github.com/Xiaobin0860/oh-my-agent/compare/web-v16.3.1...web-v17.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **serena:** OMA-managed Serena integrations require Serena v2 and expose initial_instructions and serena_repl as the MCP entry points.
+* **config:** OMA reads YAML configuration only. Run oma update to migrate existing CUE files.
+* **oma-mode:** add oma-mode with judge, open-ended protocol, and deprecate ralph
+* **explain:** Removes `oma diagram`, `oma explain render --archify` / `--no-archify`, and the `diagram:` config section. Use the upstream `archify` skill route in `_shared/conditional/diagram-engine.md` instead.
+* **agent:** agy subagents and `oma image` require agy 1.5.10 or later; an older agy is refused with a prompt to run `agy update`.
+
+### Features
+
+* **agent:** run agy subagents over agy acp instead of print mode ([8dc42cd](https://github.com/Xiaobin0860/oh-my-agent/commit/8dc42cd719414cd36a06dc3fca2cdff394291291))
+* **agents:** add design reviewer and improve specialist routing ([ee9457a](https://github.com/Xiaobin0860/oh-my-agent/commit/ee9457a98ddecfbcec00a7fbd4a0097d6b22c4da))
+* **antigravity:** switch presets to Gemini 4 Argon and 3.8 Flash ([90bea8b](https://github.com/Xiaobin0860/oh-my-agent/commit/90bea8ba587621391072f08fd9c9ee1ff04e9fbc))
+* **browser:** support ego lite as a browser selection ([b380533](https://github.com/Xiaobin0860/oh-my-agent/commit/b380533f2b7536c24e3e48a3c4d93b6b2de17727))
+* **cli:** add coordination views, vendor descriptors, and io slices ([fb3ddf4](https://github.com/Xiaobin0860/oh-my-agent/commit/fb3ddf4bd5c50a99aa5fc9d9380fc8499ffcbd02))
+* **cli:** add vendor_auto_update config key ([8fcb3a1](https://github.com/Xiaobin0860/oh-my-agent/commit/8fcb3a13ce9ba4f85cad47238840e174df919af1))
+* **config:** declare LLM providers under providers and agents.default ([8589636](https://github.com/Xiaobin0860/oh-my-agent/commit/8589636edbbb10841ad397de88ca04b52c3889cc))
+* **config:** remove CUE configuration support ([f47fe99](https://github.com/Xiaobin0860/oh-my-agent/commit/f47fe992e1c0642d98af31daf5d659d9780f1331))
+* **emit:** package oma as a plugin for every supported host ([a513d1e](https://github.com/Xiaobin0860/oh-my-agent/commit/a513d1e73fc64878e5f30cc90da1989573526831))
+* **explain:** route understand-anything and archify as skills ([74293f4](https://github.com/Xiaobin0860/oh-my-agent/commit/74293f461a1768ce4dd7ce125d4cb1ec88dfda94))
+* **grok-bot:** add install target and marketplace entry ([fa2bdc2](https://github.com/Xiaobin0860/oh-my-agent/commit/fa2bdc23fa908e1f3be71fd3a09f0ad9abaff0be))
+* **hooks:** add skill hints for docs, explanation, scholar, skill-creation ([a76d9d0](https://github.com/Xiaobin0860/oh-my-agent/commit/a76d9d0960fc7a020412718c91b538a9c5dc1feb))
+* **hooks:** refuse a commit while a subagent is running ([52c1e1f](https://github.com/Xiaobin0860/oh-my-agent/commit/52c1e1faad87de3e8bf76586364062a3e6235969))
+* **hooks:** route persistent workflows by explicit name only ([77d28af](https://github.com/Xiaobin0860/oh-my-agent/commit/77d28af1d6c5bc2e90b47a47af4152bd8b14636e))
+* **models:** move built-in presets to the latest models ([079caf8](https://github.com/Xiaobin0860/oh-my-agent/commit/079caf8fd8e6a2eae0e2db99a6efae7128cf98f1))
+* **oma-mode:** add oma-mode with judge, open-ended protocol, and deprecate ralph ([171def3](https://github.com/Xiaobin0860/oh-my-agent/commit/171def3b33faabc6dd71dc66648fc3043a3730a7))
+* **qwen:** record project hook approval on link ([acdb9dc](https://github.com/Xiaobin0860/oh-my-agent/commit/acdb9dcfcfb914bde00bd168b81183f752856df1))
+* **serena:** switch to the v2 REPL ([d653bc3](https://github.com/Xiaobin0860/oh-my-agent/commit/d653bc322f3289ad8108617ed7be32af7be7fdfd))
+* **skills:** route a task handed to a named vendor to orchestration ([c583457](https://github.com/Xiaobin0860/oh-my-agent/commit/c5834579224f5e56725cd382d8b7ac854cf23f5c))
+* **skills:** route stack posters to upstream stack-diagram skill ([dc0de06](https://github.com/Xiaobin0860/oh-my-agent/commit/dc0de067e2f62e2f895a1fe67bd50afed436f2c2))
+* **vendors:** add native packages and agent integrations ([44325b5](https://github.com/Xiaobin0860/oh-my-agent/commit/44325b53f922e927326c18da3c302d6fedca030b))
+* **video:** route sound effects to earshot ([2a370ce](https://github.com/Xiaobin0860/oh-my-agent/commit/2a370ceeda59d4a05d629c3dfdbda620078a9a96))
+* **voice:** support VoiceStudio as a speech backend ([ac46ba2](https://github.com/Xiaobin0860/oh-my-agent/commit/ac46ba2891b3d173e5c2dabdd731880d9c4de627))
+* **workflows:** add unslop copy review ([328f0e3](https://github.com/Xiaobin0860/oh-my-agent/commit/328f0e31ad8dd7c28c67b431e4a5311246a13919))
+* **workflows:** add unslop copy review ([fbe4799](https://github.com/Xiaobin0860/oh-my-agent/commit/fbe479951f9a415979616079501c32cba4a485ac))
+
+
+### Bug Fixes
+
+* **antigravity:** refresh stale oma hooks when vendor is unselected ([a0099b0](https://github.com/Xiaobin0860/oh-my-agent/commit/a0099b07b364679bec4e276eeb0674b7fd693f58))
+* detect PATH-shadowing oma installs and stop creating them ([#1015](https://github.com/Xiaobin0860/oh-my-agent/issues/1015)) ([f90b56d](https://github.com/Xiaobin0860/oh-my-agent/commit/f90b56d2c3f0910ee7ccaf491adb0137a79a69b9))
+* **frontend:** correct prop drilling resolution priority ([#1094](https://github.com/Xiaobin0860/oh-my-agent/issues/1094)) ([5b9560a](https://github.com/Xiaobin0860/oh-my-agent/commit/5b9560a42331ca37ced552dbb8bca6332260f6da))
+* **install:** use system language without prompting ([35991f3](https://github.com/Xiaobin0860/oh-my-agent/commit/35991f349c61079a0a377c62acdcf02cce792384))
+* **link:** close host trust gaps found in a live install ([0aa2399](https://github.com/Xiaobin0860/oh-my-agent/commit/0aa23994e90431252837b13c75d617d73eec27bb))
+* **qwen:** use native shared skill discovery ([#965](https://github.com/Xiaobin0860/oh-my-agent/issues/965)) ([99317ab](https://github.com/Xiaobin0860/oh-my-agent/commit/99317ab3642a18b1b32b0b7eb33bf3e9bb77053c))
+* **serena:** recover unresponsive shared daemons and add fallback GC watcher ([28f675b](https://github.com/Xiaobin0860/oh-my-agent/commit/28f675bbd8f67a942b9085b2b1ee2e1d396c7ff4))
+* **update:** verify the installed CLI and PATH after updating ([1a7f64c](https://github.com/Xiaobin0860/oh-my-agent/commit/1a7f64c1c4e01f07d97fabcacea444d718a114b4))
+* **vendors:** record native skill discovery for kimi and zcode ([297b464](https://github.com/Xiaobin0860/oh-my-agent/commit/297b46499c9c26ac3da3f7dc498db5a03fe7efde))
+
+
+### Refactoring
+
+* **cli:** compress legacy migrations and drop redundant emit trees ([8649556](https://github.com/Xiaobin0860/oh-my-agent/commit/8649556c8cafb14e31aa2190ce1270f04f90cd2c))
+* **config:** consolidate provider, credential and fallback keys ([9668e56](https://github.com/Xiaobin0860/oh-my-agent/commit/9668e5682f66cd38f6c5973f85a37d053643ee77))
+* **emit:** share one _shared tree in whole-package plugin trees ([44c9c39](https://github.com/Xiaobin0860/oh-my-agent/commit/44c9c39d38adc0036ec9a2693846b43dbd833ba5))
+* **skills:** fold oma-coordination into shared policy and orchestration ([f469ede](https://github.com/Xiaobin0860/oh-my-agent/commit/f469ede979ae8dc7f5d8df3ff249bd028fc807c6))
+* **workflows:** unify work, alias orchestrate, and align prompts ([f6d3582](https://github.com/Xiaobin0860/oh-my-agent/commit/f6d3582a761576e101e1d38a3fc47d2195f718f4))
+
+
+### Documentation
+
+* add installation instructions for ai agents ([288b159](https://github.com/Xiaobin0860/oh-my-agent/commit/288b1598801b9f1256e5ea85e65d259b49ee7116))
+* **antigravity:** say what installing the repository root yields ([beeff91](https://github.com/Xiaobin0860/oh-my-agent/commit/beeff91c41511dc70619cc5f58bb809bff12479f))
+* describe how workflows and skill hints actually start ([2074964](https://github.com/Xiaobin0860/oh-my-agent/commit/2074964ffff52391a767e46274f61586d6261b5c))
+* **i18n:** add stack-diagram route to diagram guide translations ([6544d83](https://github.com/Xiaobin0860/oh-my-agent/commit/6544d83fcfe0cbbba5670be0def4fb8dd79fa254))
+* **i18n:** close the remaining structural gaps in translated pages ([1f58b99](https://github.com/Xiaobin0860/oh-my-agent/commit/1f58b99d18829a677fd5e6c43154928b5990c596))
+* **i18n:** continue the translation resync ([af1f60f](https://github.com/Xiaobin0860/oh-my-agent/commit/af1f60f973f0848a2c294c56b0c997169c589139))
+* **i18n:** partially sync translations with the english docs ([0f961b7](https://github.com/Xiaobin0860/oh-my-agent/commit/0f961b7540c4ce874a956fbe27c7622105f4e6a4))
+* **i18n:** resync more translated pages ([0f564bd](https://github.com/Xiaobin0860/oh-my-agent/commit/0f564bd04f80c78328c811ea79c126e83de1e3a4))
+* **i18n:** resync remaining translated pages ([db32097](https://github.com/Xiaobin0860/oh-my-agent/commit/db320971aeb075bcb84b790d78da739e85a616a9))
+* **i18n:** resync translations and add missing pages ([f7817d1](https://github.com/Xiaobin0860/oh-my-agent/commit/f7817d1c66186c01e0a8adb011fef5b33ee6ca56))
+* **i18n:** sync diagram engine installation guidance ([0acd31f](https://github.com/Xiaobin0860/oh-my-agent/commit/0acd31febf349d53b4a8a5d8ec94f2a3970615fa))
+* **i18n:** sync translations with the english docs ([dd90d46](https://github.com/Xiaobin0860/oh-my-agent/commit/dd90d466f2b25281bbdba2617171bd966bb48da7))
+* **i18n:** unify glossary terms and remove prose em-dashes ([dee2073](https://github.com/Xiaobin0860/oh-my-agent/commit/dee207315e5152da54d9d95762f90add5f61e6c6))
+* **serena:** update guidance for the v2 REPL ([2b7318a](https://github.com/Xiaobin0860/oh-my-agent/commit/2b7318a00df822971fbb3f7bf56b9b128d58d366))
+
 ## [16.3.1](https://github.com/first-fluke/oh-my-agent/compare/web-v16.3.0...web-v16.3.1) (2026-12-04)
 
 
