@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/Xiaobin0860/oh-my-agent/compare/action-v1.2.3...action-v1.2.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **antigravity:** refresh stale oma hooks when vendor is unselected ([a0099b0](https://github.com/Xiaobin0860/oh-my-agent/commit/a0099b07b364679bec4e276eeb0674b7fd693f58))
+
 ## [1.2.3](https://github.com/first-fluke/oh-my-agent/compare/action-v1.2.2...action-v1.2.3) (2026-11-13)
 
 
